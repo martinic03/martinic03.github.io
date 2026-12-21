@@ -208,12 +208,13 @@ footer .end{grid-column:1/-1;font-size:14px;color:#b4bfd3;border-top:1px solid r
           <li>Motor de reglas y léxico con Apertium y spaCy, más un modelo KenLM y un clasificador Naive Bayes para las palabras ambiguas («cop» → <i>colp</i> o <i>vegada</i>). Funciona solo con CPU.</li>
           <li>Corpus propio: scraping de la web de la AVL (1.778 documentos), 268.735 frases alineadas del BOE y datos sintéticos generados con LLM. Modelo y dataset publicados en Hugging Face.</li>
         </ul>
-        <div class="figs"><div><b>95,6</b><span>chrF++ en 458 frases revisadas a mano</span></div><div><b>5,6</b><span>TER, frente a 16,1 del mejor LLM abierto</span></div></div>
-        <div class="bars"><p>TER frente a 9 LLM abiertos usados tal cual (cuanto más bajo, mejor)</p>
-          <div class="bar me"><span>AVLizador</span><i style="width:21.5%"></i><output>5,6</output></div>
-          <div class="bar"><span>Texto sin adaptar</span><i style="width:60.5%"></i><output>15,8</output></div>
-          <div class="bar"><span>Mejor LLM (Gemma 3)</span><i style="width:61.9%"></i><output>16,1</output></div>
-          <div class="bar"><span>Peor LLM (Salamandra)</span><i style="width:100%"></i><output>26,1</output></div>
+        <div class="figs"><div><b>95,4</b><span>chrF++ en 924 frases revisadas a mano</span></div><div><b>91,6</b><span>chrF++ del mejor de 9 LLM abiertos (SalamandraTA 7B)</span></div></div>
+        <div class="bars"><p>WER frente a 9 LLM abiertos usados tal cual: % de palabras que hay que corregir (cuanto más bajo, mejor)</p>
+          <div class="bar me"><span>AVLizador</span><i style="width:24.6%"></i><output>6,0</output></div>
+          <div class="bar"><span>Mejor LLM (SalamandraTA 7B)</span><i style="width:43%"></i><output>10,5</output></div>
+          <div class="bar"><span>Texto sin adaptar</span><i style="width:48.2%"></i><output>11,8</output></div>
+          <div class="bar"><span>Mejor LLM generalista (Gemma 4 31B)</span><i style="width:49.1%"></i><output>12,0</output></div>
+          <div class="bar"><span>Peor LLM (Salamandra 7B instruct)</span><i style="width:100%"></i><output>24,5</output></div>
         </div>
         <p class="stack-l"><b>Tecnologías:</b> Python, spaCy, KenLM, Apertium, Hugging Face, Ollama, LLM-as-a-judge, Slurm.</p>
         <div class="more"><a href="https://github.com/transducens/AVLizador">Repositorio</a><a href="https://huggingface.co/transducens/avlizador-kenlm-va">Modelo en Hugging Face</a></div>
