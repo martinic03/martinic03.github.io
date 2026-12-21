@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio de Nicolás Martín</title>
+<meta name="claude:search" content="Portfolio personal de un científico de datos e ingeniero de machine learning y PLN. Abre con una portada azul marino con retrato y pasa enseguida a un índice de proyectos con la empresa o institución de cada uno, seguido de casos de estudio con ilustración, esquema de arriba a abajo y resultados. Estilo editorial sobrio, de revista científica: blanco, tipografía con serifa y filetes finos.">
+<meta name="description" content="Nicolás Martín Morcillo: Data Scientist y NLP Engineer. PLN para el valenciano, MLOps en Snowflake y deep learning con wearables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sobrio y con oficio: el trabajo habla, el portfolio se aparta
+   IDEA   una monografía de revista científica: portada azul marino y luego casos de estudio con su ficha (empresa, papel, periodo)
+   PICTURE el retrato a sangre en la portada; en cada caso, su ilustración y su esquema de arriba a abajo
+   COLOUR blanco, tinta #14110f, azul marino #1b2a4a como único color de interfaz; el color vivo lo ponen las ilustraciones
+   TYPE   Spectral 500 para títulos y cifras + Inter para texto, justificado
+   LAYOUT portada texto + foto a sangre; índice de proyectos; casos en dos columnas; en móvil una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1119);--ink:light-dark(#14110f,#ecebf4);--soft:light-dark(#5a5d6b,#a9abbd);--rule:light-dark(#e2e3ea,#28303f);--blue:light-dark(#1b2a4a,#a9b9d6);--tint:light-dark(#f1f3f7,#182131);--ultra:#1b2a4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+p,li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3,h4{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4vw,46px)}
+h3{font-size:clamp(27px,3vw,38px)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,6vw,88px)}
+nav{position:sticky;top:0;z-index:5;background:var(--ultra);color:#fff;border-bottom:1px solid rgba(255,255,255,.18)}
+nav .wrap{display:flex;align-items:center;gap:8px 24px;min-height:60px;flex-wrap:wrap}
+nav .me{font-family:Spectral,Georgia,serif;font-size:20px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:15px}
+nav .links a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+nav .links a:hover{border-color:#fff}
+.hero{background:var(--ultra);color:#fff;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.hero .txt{padding:clamp(48px,7vw,104px) clamp(24px,5vw,72px) clamp(48px,7vw,104px) calc(max(0px,(100% - 1240px)/2) + max(5vw,16px));align-self:center}
+.hero h1{font-size:clamp(46px,6.4vw,82px);line-height:1}
+.hero .lead{font-family:Spectral,Georgia,serif;font-size:clamp(21px,2.2vw,26px);line-height:1.3;margin:18px 0 0;color:#fff;text-align:left}
+.hero p{max-width:36em;margin:22px 0 0;color:#d6dce8}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:32px;font-weight:500}
+.cvb{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:#fff;color:var(--ultra);text-decoration:none;border-radius:2px}
+.cvb:hover{background:#e3e7ef}
+.acts a:not(.cvb){color:#fff}
+.ph{position:relative;min-height:440px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(28px,5vw,72px);align-items:end;margin-bottom:28px}
+.intro p{margin:0;color:var(--soft);max-width:34em}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-weight:500;color:var(--soft);font-size:14px;text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:first-child a{font-family:Spectral,Georgia,serif;font-size:20px;text-decoration:none}
+td:first-child a:hover{color:var(--blue)}
+td:last-child,th:last-child{text-align:right;white-space:nowrap;padding-right:0}
+.case{padding-block:clamp(44px,5vw,72px);border-top:1px solid var(--ink)}
+.case-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(28px,4vw,60px);margin-bottom:clamp(26px,3vw,40px)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;align-self:end}
+.meta div{border-top:1px solid var(--rule);padding-top:10px}
+.meta dt{font-size:14px;color:var(--soft)}
+.meta dd{margin:2px 0 0;font-size:16px;font-weight:500;line-height:1.4}
+.meta dd.co{color:var(--blue)}
+.case-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,60px);align-items:start}
+.art{border-radius:3px;overflow:hidden}
+.case-b>.art,.artcol+div{position:sticky;top:84px}
+.art svg{display:block;width:100%;height:auto}
+.case-b p{margin:0 0 16px}
+.case-b ul{padding-left:18px;margin:0 0 22px}
+.case-b li{margin-bottom:8px}
+.case-b li::marker{color:var(--blue)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0 24px;margin:8px 0 22px;border-top:1px solid var(--rule)}
+.figs div{padding-top:12px}
+.figs b{display:block;font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(36px,4vw,46px);line-height:1.05;color:var(--blue);white-space:nowrap}
+.figs span{display:block;font-size:14px;color:var(--soft);line-height:1.45;margin-top:4px}
+.bars{display:grid;gap:9px;margin:4px 0 24px}
+.bars p{font-size:14px;color:var(--soft);margin:0 0 4px;text-align:left}
+.bar{display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) 2.6em;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:10px;background:var(--rule)}
+.bar.me{font-weight:600}
+.bar.me i{background:var(--blue)}
+.bar output{text-align:right;font-variant-numeric:tabular-nums}
+.stack-l{font-size:15px;color:var(--soft);margin:0 0 16px;text-align:left}
+.stack-l b{font-weight:500;color:var(--ink)}
+.more{display:flex;flex-wrap:wrap;gap:8px 26px;font-weight:500;font-size:16px}
+.more a{color:var(--blue)}
+.note{font-size:14px;color:var(--soft)}
+.schema{border:1px solid var(--rule);padding:22px;margin-top:24px}
+.schema h4{font-size:22px;margin:0 0 18px}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.case-b .flow{padding-left:0;margin:0}
+.flow li{position:relative;border:1px solid color-mix(in srgb,var(--blue) 45%,var(--rule));border-radius:3px;padding:10px 14px;margin:0;text-align:left;background:var(--bg)}
+.flow li+li::before{content:"";position:absolute;left:50%;top:-22px;height:15px;border-left:1px solid var(--blue)}
+.flow li+li::after{content:"";position:absolute;left:50%;top:-8px;transform:translateX(-4.5px);border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--blue)}
+.flow b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.flow span{display:block;font-size:14px;color:var(--soft);line-height:1.45;margin-top:2px}
+.flow li.hl{background:var(--tint);border-color:var(--blue)}
+.flow li.key{background:var(--ultra);border-color:var(--ultra);color:#fff}
+.flow li.key span{color:#d6dce8}
+.subs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.flow .subs span{background:var(--tint);color:var(--ink);padding:5px 4px;font-size:13px;text-align:center;margin:0}
+.loop{margin:16px 0 0;font-size:14px;color:var(--blue);font-weight:500;text-align:left}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,60px);border-top:1px solid var(--ink);padding-top:clamp(44px,5vw,72px)}
+.pair h3{font-size:clamp(26px,2.6vw,32px);margin:24px 0 14px}
+.pair .meta{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}
+.pair p{margin:0 0 16px}
+.deep{padding-top:0}
+.ruled{border-top:1px solid var(--ink);padding-top:clamp(44px,5vw,72px)}
+.cv{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.job{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--rule)}
+.job time{font-size:15px;color:var(--soft)}
+.job h4,.edu h4{font-size:21px}
+.job p,.edu p{margin:4px 0 0;font-size:16px;color:var(--soft);text-align:left}
+.job .co{color:var(--blue);font-weight:500}
+.side h3{font-size:26px;margin:0 0 10px}
+.side section+section{margin-top:36px}
+.edu{padding:14px 0;border-top:1px solid var(--rule)}
+.side>section>p{margin:0;font-size:16px}
+.cv>div>h2{margin-bottom:20px}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:28px}
+.ex{border-top:1px solid var(--ink);padding-top:16px}
+.ex h3{font-size:25px;margin:0 0 6px}
+.ex .who{font-size:15px;color:var(--blue);font-weight:500;margin:0 0 12px;text-align:left}
+.ex p{margin:0;font-size:16px}
+footer{background:var(--ultra);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px clamp(28px,5vw,72px);align-items:end}
+footer p{margin:14px 0 0;color:#d6dce8;max-width:34em}
+footer .mail{font-family:Spectral,Georgia,serif;font-size:clamp(22px,2.6vw,30px);color:#fff;overflow-wrap:anywhere}
+footer .acts{justify-content:flex-end;margin-top:0}
+footer .end{grid-column:1/-1;font-size:14px;color:#b4bfd3;border-top:1px solid rgba(255,255,255,.2);padding-top:18px;margin-top:20px;text-align:left}
+@media (max-width:900px){.case-h,.case-b,.cv,footer .wrap{grid-template-columns:minmax(0,1fr)}.artcol{display:contents}.case-b .schema{order:2;margin-top:0}.case-b>.art,.artcol+div{position:static}.intro{grid-template-columns:minmax(0,1fr)}footer .acts{justify-content:flex-start}.extras{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.ph{order:-1;min-height:0;aspect-ratio:4/3;max-height:460px}.hero .txt{padding:36px max(5vw,16px) 44px}.pair{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.meta,.pair .meta{grid-template-columns:minmax(0,1fr)}.meta div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding-block:8px}.meta dd{margin:0}.job{grid-template-columns:minmax(0,1fr);gap:2px}.subs{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 2.6em;font-size:14px}thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid var(--rule);padding:12px 0}td{border:0;padding:0}td:nth-child(2){grid-column:1/-1;grid-row:2;font-size:15px;color:var(--soft);padding-top:2px}td:last-child{grid-row:1;grid-column:2;padding-left:12px}nav .me{font-size:18px}nav .links{font-size:14px;gap:4px 16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal"><div class="wrap">
+  <a class="me" href="#inicio">Nicolás Martín Morcillo</a>
+  <div class="links"><a href="#proyectos">Proyectos</a><a href="#experiencia">Experiencia</a><a href="#extras">Extras</a><a href="#contacto">Contacto</a></div>
+</div></nav>
+
+<header id="inicio" class="hero">
+  <div class="txt">
+    <h1>Nicolás Martín Morcillo</h1>
+    <p class="lead">Científico de datos e ingeniero de machine learning y PLN.</p>
+    <p>Soy ingeniero informático y científico de datos. Disfruto cogiendo un problema real, entendiendo los datos que hay detrás y construyendo algo que funcione de verdad. Mi último trabajo ha sido para un proyecto temporal para la Generalitat Valenciana en tecnologías del lenguaje para el valenciano, contratado por la Fundación ValgrAI y el grupo Transducens de la Universidad de Alicante.</p>
+    <div class="acts">
+      <a class="cvb" href="CV_Nicolas_Martin_Morcillo.pdf">Descargar CV</a>
+      <a href="https://github.com/martinic03">GitHub</a>
+      <a href="https://www.linkedin.com/in/nicol%C3%A1s-mart%C3%ADn-morcillo-4a0914207/">LinkedIn</a>
+      <a href="https://huggingface.co/martinic03">Hugging Face</a>
+      <a href="https://www.kaggle.com/martinic03">Kaggle</a>
+    </div>
+  </div>
+  <div class="ph"><img src="PERFIL.jpeg" alt="Retrato de Nicolás Martín Morcillo junto a una ventana al atardecer" width="825" height="1100"></div>
+</header>
+
+<main id="proyectos" class="band"><div class="wrap">
+  <div class="intro">
+    <h2>Proyectos</h2>
+    <p>Cinco proyectos, con la empresa o institución en la que los hice, el problema que resolvían y cómo salieron.</p>
+  </div>
+  <table>
+    <thead><tr><th>Proyecto</th><th>Empresa o institución</th><th>Año</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#avlizador">AVLizador: del catalán al valenciano</a></td><td>Fundación ValgrAI y grupo Transducens (Universidad de Alicante)</td><td>2026</td></tr>
+      <tr><td><a href="#aguas">Predicción de la demanda de agua</a></td><td>Aguas de Alicante (Grupo Veolia)</td><td>2026</td></tr>
+      <tr><td><a href="#tfm">Fatiga en corredores con relojes deportivos</a></td><td>Universidad de Alicante · Trabajo Fin de Máster</td><td>2026</td></tr>
+      <tr><td><a href="#puente">PuenteDigital</a></td><td>Universidad de Alicante · Trabajo Fin de Grado</td><td>2025</td></tr>
+      <tr><td><a href="#maquinua">MaquinUA</a></td><td>Universidad de Alicante · Premios Impulso UA</td><td>2024</td></tr>
+    </tbody>
+  </table>
+
+  <article class="case" id="avlizador" style="margin-top:clamp(48px,6vw,88px)">
+    <header class="case-h">
+      <h3>AVLizador: del catalán al valenciano, sin inventarse nada</h3>
+      <dl class="meta">
+        <div><dt>Empresa</dt><dd class="co">Fundación ValgrAI, con el grupo Transducens (UA)</dd></div>
+        <div><dt>Mi papel</dt><dd>Técnico en PLN y desarrollador</dd></div>
+        <div><dt>Periodo</dt><dd>Septiembre de 2026 – enero de 2027</dd></div>
+      </dl>
+    </header>
+    <div class="case-b">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 320"><rect width="400" height="320" fill="#ffc93c"/>
+          <g fill="#ff6b4a" opacity=".9"><circle cx="352" cy="44" r="14"/><circle cx="40" cy="282" r="9"/></g>
+          <g fill="none" stroke="#141b2b" stroke-opacity=".12" stroke-width="2"><circle cx="352" cy="44" r="30"/><circle cx="40" cy="282" r="24"/></g>
+          <text x="34" y="56" style="font:700 14px Inter,sans-serif;fill:#141b2b">català</text>
+          <rect x="34" y="72" width="292" height="70" rx="20" fill="#1b2a4a"/>
+          <rect x="28" y="66" width="292" height="70" rx="20" fill="#fff"/>
+          <path d="M60 134l-6 24 26-24z" fill="#fff"/>
+          <text x="50" y="108" style="font:500 19px Inter,sans-serif;fill:#141b2b">Aquest noi necessita ajuda.</text>
+          <path d="M200 150c40 6 60 20 58 48" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M246 190l12 14 12-16" fill="none" stroke="#ff6b4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="74" y="200" style="font:700 14px Inter,sans-serif;fill:#141b2b">valencià</text>
+          <rect x="80" y="216" width="292" height="70" rx="20" fill="#141b2b" opacity=".25"/>
+          <rect x="74" y="210" width="292" height="70" rx="20" fill="#34507e"/>
+          <path d="M340 278l6 24-26-24z" fill="#34507e"/>
+          <text x="98" y="252" style="font:500 19px Inter,sans-serif;fill:#fff">Este <tspan style="fill:#ffc93c;font-weight:700">xic</tspan> necessita ajuda.</text>
+        </svg>
+      </div>
+      <div>
+        <p>El valenciano tiene poco corpus y poca presencia en los grandes modelos de lenguaje. AVLizador adapta textos en catalán oriental a la norma valenciana de la AVL, para aprovechar todo lo que ya existe en catalán, y mide cuánto de valenciano tiene un texto. Lo desarrollé dentro del proyecto «Promoció del valencià mitjançant la intel·ligència artificial».</p>
+        <ul>
+          <li>Fui uno de los desarrolladores: un paquete de Python de código abierto con CLI, API pública, tests y versiones.</li>
+          <li>Motor de reglas y léxico con Apertium y spaCy, más un modelo KenLM y un clasificador Naive Bayes para las palabras ambiguas («cop» → <i>colp</i> o <i>vegada</i>). Funciona solo con CPU.</li>
+          <li>Corpus propio: scraping de la web de la AVL (1.778 documentos), 268.735 frases alineadas del BOE y datos sintéticos generados con LLM. Modelo y dataset publicados en Hugging Face.</li>
+        </ul>
+        <div class="figs"><div><b>95,6</b><span>chrF++ en 458 frases revisadas a mano</span></div><div><b>5,6</b><span>TER, frente a 16,1 del mejor LLM abierto</span></div></div>
+        <div class="bars"><p>TER frente a 9 LLM abiertos usados tal cual (cuanto más bajo, mejor)</p>
+          <div class="bar me"><span>AVLizador</span><i style="width:21.5%"></i><output>5,6</output></div>
+          <div class="bar"><span>Texto sin adaptar</span><i style="width:60.5%"></i><output>15,8</output></div>
+          <div class="bar"><span>Mejor LLM (Gemma 3)</span><i style="width:61.9%"></i><output>16,1</output></div>
+          <div class="bar"><span>Peor LLM (Salamandra)</span><i style="width:100%"></i><output>26,1</output></div>
+        </div>
+        <p class="stack-l"><b>Tecnologías:</b> Python, spaCy, KenLM, Apertium, Hugging Face, Ollama, LLM-as-a-judge, Slurm.</p>
+        <div class="more"><a href="https://github.com/transducens/AVLizador">Repositorio</a><a href="https://huggingface.co/transducens/avlizador-kenlm-va">Modelo en Hugging Face</a></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="case" id="aguas">
+    <header class="case-h">
+      <h3>Predecir cuánta agua necesitará Alicante mañana</h3>
+      <dl class="meta">
+        <div><dt>Empresa</dt><dd class="co">Aguas de Alicante (Grupo Veolia)</dd></div>
+        <div><dt>Mi papel</dt><dd>Data Scientist en prácticas, con beca ValgrAI</dd></div>
+        <div><dt>Periodo</dt><dd>Febrero – julio de 2026</dd></div>
+      </dl>
+    </header>
+    <div class="case-b">
+      <div class="artcol">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 320"><rect width="400" height="320" fill="#152038"/>
+            <g stroke="#fff" stroke-opacity=".12" stroke-width="2"><path d="M0 250h400M0 190h400M0 130h400"/></g>
+            <path d="M268 40c-34 46-62 82-62 116a62 62 0 0 0 124 0c0-34-28-70-62-116z" fill="#d3deee"/>
+            <path d="M268 40c-6 8-12 16-17 24 20 30 46 62 46 92a62 62 0 0 1-40 58 62 62 0 0 0 73-58c0-34-28-70-62-116z" fill="#1b2a4a" opacity=".25"/>
+            <path d="M214 166c18-10 30 8 54 0s34-12 54 0v4a62 62 0 0 1-108 0z" fill="#34507e" opacity=".5"/>
+            <path d="M236 120c-6 10-8 18-8 26" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M20 262C50 246 66 270 92 252s40-36 66-22 38 26 62 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M220 238c24-18 46-20 70-4s52 16 90-8" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+            <circle cx="220" cy="238" r="8" fill="#ff6b4a" stroke="#fff" stroke-width="3"/>
+            <rect x="24" y="30" width="122" height="44" rx="22" fill="#ffc93c"/>
+            <text x="85" y="58" text-anchor="middle" style="font:700 16px Inter,sans-serif;fill:#141b2b">↻ cada día</text>
+            <text x="24" y="296" style="font:500 14px Inter,sans-serif;fill:#d3deee">histórico</text>
+            <text x="376" y="296" text-anchor="end" style="font:500 14px Inter,sans-serif;fill:#ffc93c">predicción</text>
+          </svg>
+        </div>
+        <div class="schema" role="figure" aria-label="Esquema del pipeline de predicción de demanda de agua">
+          <h4>Cómo funciona el pipeline</h4>
+          <ol class="flow">
+            <li><b>Datos de consumo</b><span>Histórico de demanda de agua de los municipios</span></li>
+            <li><b>Ingesta en Snowflake</b><span>Carga automatizada de los datos</span></li>
+            <li><b>EDA y calidad</b><span>Análisis exploratorio, limpieza y transformaciones</span></li>
+            <li><b>Feature Store</b><span>Lags, estadísticas móviles y variables derivadas</span></li>
+            <li class="hl"><b>Entrenamiento</b><span>XGBoost y Prophet con optimización de hiperparámetros</span></li>
+            <li><b>Validación y explicabilidad</b><span>Error medio (MAPE) por debajo del 2,5 % y SHAP</span></li>
+            <li><b>Despliegue</b><span>De preproducción a producción, con roles y permisos</span></li>
+            <li class="key"><b>Predicción diaria</b><span>El modelo se ejecuta solo cada día</span></li>
+            <li class="hl"><b>Power BI</b><span>Cuadros de mando para el equipo de operación</span></li>
+          </ol>
+          <p class="loop">↻ De la ingesta a Power BI, cada día y sin intervención manual.</p>
+        </div>
+      </div>
+      <div>
+        <p>Durante mis prácticas en Aguas de Alicante construí, de principio a fin, el modelo que predice la demanda diaria de agua de los municipios del área metropolitana y el pipeline MLOps que lo ejecuta solo cada día en producción.</p>
+        <ul>
+          <li>Todo en Snowflake: Snowpark, Snowflake ML y Feature Store con lags y estadísticas móviles.</li>
+          <li>Optimización de hiperparámetros y explicabilidad con SHAP para entender qué mueve la demanda.</li>
+          <li>Entornos de preproducción y producción con roles y permisos, documentación y traspaso al equipo para su mantenimiento.</li>
+          <li>Presenté el proyecto en el ValgrAI Scientific Council Forum, en julio de 2026.</li>
+        </ul>
+        <div class="figs"><div><b>&lt; 2,5 %</b><span>de error medio (MAPE) en la predicción diaria</span></div></div>
+        <p class="stack-l"><b>Tecnologías:</b> Snowflake, Snowpark, Snowflake ML, XGBoost, Prophet, SHAP, Power BI, SQL.</p>
+        <p class="note">El código y los datos son de la empresa, por eso no hay repositorio público.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case" id="tfm">
+    <header class="case-h">
+      <h3>Detectar la fatiga en corredores con un reloj deportivo</h3>
+      <dl class="meta">
+        <div><dt>Institución</dt><dd class="co">Universidad de Alicante, Máster en Ciencia de Datos</dd></div>
+        <div><dt>Mi papel</dt><dd>Trabajo Fin de Máster, nota 10</dd></div>
+        <div><dt>Periodo</dt><dd>Defendido en junio de 2026</dd></div>
+      </dl>
+    </header>
+    <div class="case-b">
+      <div class="artcol">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 320"><rect width="400" height="320" fill="#ff6b4a"/>
+            <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round">
+              <path d="M0 92c20-20 30 20 50 0s30 20 50 0 30 20 50 0"/><path d="M0 230c20-26 30 26 50 0s30 26 50 0 30 26 50 0"/>
+              <path d="M260 230c20-26 30 26 50 0s30 26 50 0 30 26 50 0"/><path d="M260 92c20-20 30 20 50 0s30 20 50 0 30 20 50 0"/></g>
+            <rect x="160" y="10" width="80" height="300" rx="22" fill="#1b2a4a"/>
+            <rect x="172" y="10" width="56" height="300" fill="#34507e" opacity=".5"/>
+            <rect x="122" y="84" width="156" height="152" rx="40" fill="#141b2b"/>
+            <rect x="130" y="92" width="140" height="136" rx="34" fill="#1f2b45"/>
+            <path d="M136 168h30l10-30 14 56 12-40 8 14h48" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="200" cy="124" r="10" fill="none" stroke="#ff6b4a" stroke-width="4"/>
+            <rect x="278" y="138" width="10" height="34" rx="4" fill="#141b2b"/>
+            <path d="M150 96a40 40 0 0 1 30-6" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="schema" role="figure" aria-label="Esquema del sistema del TFM">
+          <h4>Cómo funciona el sistema</h4>
+          <ol class="flow">
+            <li><b>4 datasets públicos de sensores</b><div class="subs"><span>Biomecánica</span><span>Técnica</span><span>VO₂ y pulso</span><span>Orientación 3D</span></div></li>
+            <li><b>Armonización y preprocesado</b><span>Frecuencia común, filtro Butterworth, normalización y ventanas de 200 pasos</span></li>
+            <li class="hl"><b>Pre-entrenamiento autosupervisado</b><span>Masked Quaternion Prediction: se oculta el 75 % de la señal y el modelo aprende a reconstruirla, sin etiquetas</span></li>
+            <li class="key"><b>MovementEncoder CNN-Transformer</b><span>1,2 M de parámetros que resumen cada ventana en un vector de 256 dimensiones</span></li>
+            <li><b>Fine-tuning con validación LOSO</b><div class="subs"><span>Actividad</span><span>Técnica</span><span>VO₂</span><span>Pulso</span></div></li>
+            <li class="hl"><b>Índice de Desacople Metabólico</b><span>Carga interna normalizada dividida entre carga externa normalizada</span></li>
+            <li><b>Validación con corredores reales</b><span>Relojes Garmin, Polar y Coros: ρ = 0,438 con el esfuerzo percibido</span></li>
+          </ol>
+        </div>
+      </div>
+      <div>
+        <p>La mayoría de corredores llevamos un reloj con GPS, pero casi nadie sabe cuándo está entrenando camino de una lesión. Diseñé un sistema que estima carga y fatiga con los datos de wearables comerciales, sin laboratorio. Lo dirigieron José Francisco Vicent Francés y David Gil Méndez.</p>
+        <ul>
+          <li>MovementEncoder CNN-Transformer de 1,2 M de parámetros, pre-entrenado de forma autosupervisada sobre 4 datasets públicos de sensores de movimiento.</li>
+          <li>Ajuste a 4 tareas con validación Leave-One-Subject-Out: el modelo nunca ve a la persona con la que se evalúa.</li>
+          <li>Propuse el Índice de Desacople Metabólico (carga interna frente a carga externa) y lo validé con sesiones reales de corredores con relojes Garmin, Polar y Coros.</li>
+        </ul>
+        <div class="figs"><div><b>−82 %</b><span>pérdida de validación en el pre-entrenamiento</span></div><div><b>0,438</b><span>correlación del índice con el esfuerzo percibido</span></div><div><b>24,1 %</b><span>error relativo al estimar el pulso desde el movimiento</span></div></div>
+        <p class="stack-l"><b>Tecnologías:</b> PyTorch, Transformers, aprendizaje autosupervisado, series temporales, Google Colab.</p>
+        <div class="more"><a href="https://github.com/martinic03/running-fatigue-wearables">Repositorio</a><a href="https://rua.ua.es/entities/publication/aa4a240b-eeae-4c24-b6be-a9daa2e7bf8c">Memoria completa en RUA</a></div>
+      </div>
+    </div>
+  </article>
+
+  <div class="pair">
+    <article id="puente">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 170"><rect width="400" height="170" fill="#d3deee"/>
+          <path d="M40 150C120 30 280 30 360 150" fill="none" stroke="#34507e" stroke-width="14" stroke-linecap="round"/>
+          <g stroke="#34507e" stroke-width="5"><path d="M120 76v74M200 52v98M280 76v74"/></g>
+          <path d="M20 150h360" stroke="#1b2a4a" stroke-width="6"/>
+          <circle cx="52" cy="84" r="18" fill="#ff6b4a"/><path d="M28 140a24 30 0 0 1 48 0z" fill="#ff6b4a"/>
+          <circle cx="348" cy="84" r="18" fill="#ffc93c"/><path d="M324 140a24 30 0 0 1 48 0z" fill="#ffc93c"/>
+          <path d="M188 14h24a10 10 0 0 1 10 10v8a10 10 0 0 1-10 10h-8l-10 8v-8h-6a10 10 0 0 1-10-10v-8a10 10 0 0 1 10-10z" fill="#fff"/>
+        </svg>
+      </div>
+      <h3>PuenteDigital</h3>
+      <dl class="meta">
+        <div><dt>Institución</dt><dd class="co">Universidad de Alicante</dd></div>
+        <div><dt>Mi papel</dt><dd>Trabajo Fin de Grado, nota 9</dd></div>
+        <div><dt>Periodo</dt><dd>2025</dd></div>
+      </dl>
+      <p>Una plataforma contra la brecha digital que conecta a personas mayores con voluntarios que les ayudan con la tecnología: app móvil para las personas mayores, web para los voluntarios y servidor en Node.js. Lo dirigió Iván Gadea Sáez.</p>
+      <p class="stack-l"><b>Tecnologías:</b> React Native, Vue.js, Node.js, Supabase.</p>
+      <div class="more"><a href="https://github.com/martinic03/PuenteDigital">Repositorio</a></div>
+    </article>
+    <article id="maquinua">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 170"><rect width="400" height="170" fill="#ffc93c"/>
+          <rect x="150" y="18" width="104" height="152" rx="10" fill="#1b2a4a"/>
+          <rect x="144" y="12" width="104" height="152" rx="10" fill="#ff6b4a"/>
+          <rect x="156" y="26" width="62" height="100" rx="5" fill="#fff"/>
+          <g fill="#34507e"><rect x="162" y="34" width="14" height="18" rx="3"/><rect x="180" y="34" width="14" height="18" rx="3"/><rect x="198" y="34" width="14" height="18" rx="3"/></g>
+          <g fill="#ffc93c"><rect x="162" y="62" width="14" height="18" rx="3"/><rect x="180" y="62" width="14" height="18" rx="3"/><rect x="198" y="62" width="14" height="18" rx="3"/></g>
+          <g fill="#ff6b4a"><rect x="162" y="90" width="14" height="18" rx="3"/><rect x="180" y="90" width="14" height="18" rx="3"/><rect x="198" y="90" width="14" height="18" rx="3"/></g>
+          <g fill="#fff"><rect x="224" y="30" width="14" height="10" rx="2"/><circle cx="231" cy="56" r="4"/><circle cx="231" cy="68" r="4"/></g>
+          <rect x="156" y="136" width="62" height="14" rx="4" fill="#141b2b"/>
+          <path d="M304 40a24 24 0 0 1 24 24c0 18-24 44-24 44s-24-26-24-44a24 24 0 0 1 24-24z" fill="#34507e"/>
+          <circle cx="304" cy="64" r="9" fill="#ffc93c"/>
+        </svg>
+      </div>
+      <h3>MaquinUA</h3>
+      <dl class="meta">
+        <div><dt>Institución</dt><dd class="co">Universidad de Alicante</dd></div>
+        <div><dt>Reconocimiento</dt><dd>Premio Transformación Digital (Impulso UA)</dd></div>
+        <div><dt>Periodo</dt><dd>2024</dd></div>
+      </dl>
+      <p>Una app con la ubicación y la información de las máquinas expendedoras del campus de la Universidad de Alicante. La hicimos en equipo y la universidad la premió en los Premios Impulso UA 2024.</p>
+    </article>
+  </div>
+</div></main>
+
+<section id="experiencia" class="band deep"><div class="wrap"><div class="cv ruled">
+  <div>
+    <h2>Experiencia</h2>
+    <div class="job"><time>Sept. 2026 – ene. 2027</time><div><h4>Técnico en Procesamiento del Lenguaje Natural</h4><p><span class="co">Fundación ValgrAI, con el grupo Transducens (UA).</span> Proyecto «Promoció del valencià mitjançant la intel·ligència artificial».</p></div></div>
+    <div class="job"><time>Julio de 2026</time><div><h4>Ponente en el ValgrAI Scientific Council Forum</h4><p><span class="co">Fundación ValgrAI.</span> «Pipeline MLOps end-to-end en Snowflake para predicción de demanda de agua urbana».</p></div></div>
+    <div class="job"><time>Feb. – jul. 2026</time><div><h4>Data Scientist en prácticas, con beca ValgrAI</h4><p><span class="co">Aguas de Alicante (Grupo Veolia).</span> Predicción de la demanda de agua y pipeline MLOps en Snowflake.</p></div></div>
+    <div class="job"><time>Sept. 2025 – ene. 2026</time><div><h4>Profesor de Informática</h4><p><span class="co">IES Mutxamel, Generalitat Valenciana.</span> Profesor con plaza de difícil cobertura en ESO, Bachillerato y Formación Profesional.</p></div></div>
+    <div class="job"><time>Sept. 2024 – feb. 2025</time><div><h4>Desarrollador de software en prácticas</h4><p><span class="co">Ingeniería Informática Empresarial (I2E).</span> Angular, React y Java.</p></div></div>
+  </div>
+  <div class="side">
+    <section>
+      <h3>Formación</h3>
+      <div class="edu"><h4>Máster Universitario en Ciencia de Datos</h4><p>Universidad de Alicante, 2025 – 2026. Media 9,18 y TFM con un 10.</p></div>
+      <div class="edu"><h4>Grado en Ingeniería Informática</h4><p>Universidad de Alicante, 2021 – 2025. Grupo de Alto Rendimiento Académico, con más del 60 % de asignaturas en inglés. Media 7,44 y TFG con un 9.</p></div>
+      <div class="edu"><h4>Erasmus+ en Praga</h4><p>Universidad Técnica Checa (ČVUT), septiembre de 2023 – febrero de 2024.</p></div>
+      <div class="edu"><h4>Máster en Profesorado de Educación Secundaria</h4><p>En curso.</p></div>
+    </section>
+    <section>
+      <h3>Herramientas</h3>
+      <p>Python, SQL, PyTorch, scikit-learn, XGBoost, Prophet, SHAP, spaCy, KenLM, Hugging Face, Ollama, Snowflake, Pandas, Power BI, Docker, Git, Slurm, Azure, AWS, Java y C/C++.</p>
+    </section>
+    <section>
+      <h3>Idiomas</h3>
+      <p>Español nativo, valenciano C1 (JQCV) e inglés B2 First (Cambridge).</p>
+    </section>
+  </div>
+</div></div></section>
+
+<section id="extras" class="band deep"><div class="wrap"><div class="ruled">
+  <div class="intro" style="margin-bottom:0">
+    <h2>Fuera del código</h2>
+    <p>Llevo años trabajando con grupos de jóvenes en el tiempo libre, casi siempre con Grupo Tot.</p>
+  </div>
+  <div class="extras">
+    <div class="ex">
+      <h3>Coordinación de voluntarios en Diviértete</h3>
+      <p class="who">IVAJ, con Grupo Tot · 2024 – 2025</p>
+      <p>Formé parte del equipo de coordinación de voluntarios en seis ediciones de los voluntariados Diviértete del Institut Valencià de la Joventut: Pascua 2024, Verano I y Verano II 2024, Navidad 2024/25, Pascua 2025 y Verano 2025.</p>
+    </div>
+    <div class="ex">
+      <h3>Monitor de campamentos</h3>
+      <p class="who">IVAJ, con Grupo Tot · 2022 – 2026</p>
+      <p>Con el título de Monitor de Actividades de Tiempo Libre del IVAJ, trabajé con Grupo Tot en campamentos del IVAJ en Piles, en un intercambio con Cantabria en Benicarló y en un campamento del ayunatmiento de Alfafar en Navalón. También fui monitor en un campus de verano de atletismo.</p>
+    </div>
+    <div class="ex">
+      <h3>Campo de voluntariado</h3>
+      <p class="who">El Prado II · 2022</p>
+      <p>Participé como voluntario en el campo de voluntariado arqueológico El Prado II en Viver.</p>
+    </div>
+  </div>
+</div></div></section>
+
+<footer id="contacto"><div class="wrap band">
+  <div>
+    <h2>¿Hablamos?</h2>
+    <p>Busco puestos de Data Scientist, ML Engineer, AI Engineer o NLP Engineer. Escríbeme y te cuento cualquiera de estos proyectos con más detalle.</p>
+    <p><a class="mail" href="mailto:nicolasmm2003@gmail.com">nicolasmm2003@gmail.com</a></p>
+  </div>
+  <div class="acts">
+    <a class="cvb" href="CV_Nicolas_Martin_Morcillo.pdf">Descargar CV</a>
+    <a href="https://www.linkedin.com/in/nicol%C3%A1s-mart%C3%ADn-morcillo-4a0914207/">LinkedIn</a>
+    <a href="https://github.com/martinic03">GitHub</a>
+  </div>
+  <p class="end">Nicolás Martín Morcillo · Alicante, 2026</p>
+</div></footer>
+</body>
+</html>
